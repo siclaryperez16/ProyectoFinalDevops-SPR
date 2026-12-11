@@ -1,0 +1,14 @@
+
+{
+  "name": "proyecto-final-devops",
+  "version": "1.0.0",
+  "description": "Proyecto Final DevOps CI/CD - Hola mundo de parte de Siclary",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

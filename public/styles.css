@@ -1,0 +1,830 @@
+:root {
+    --rosa: #ff4fa0;
+    --rosa-suave: #ffd6ea;
+    --violeta: #7a45c9;
+    --lila: #b98cf5;
+    --dorado: #f5c76a;
+    --tinta: #3d2350;
+    --texto: #6e5679;
+    --fondo-1: #2a1540;
+    --fondo-2: #5b2a73;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Nunito', system-ui, sans-serif;
+    color: var(--texto);
+    background:
+        radial-gradient(circle at 20% 20%, #ff6fb5 0%, transparent 35%),
+        radial-gradient(circle at 80% 85%, #9a5cf0 0%, transparent 40%),
+        linear-gradient(160deg, var(--fondo-1), var(--fondo-2));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 28px;
+    overflow-x: hidden;
+}
+
+/* ---------- Cielo ---------- */
+.estrellas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 30% 70%, #ffd6ea, transparent),
+        radial-gradient(2px 2px at 55% 15%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 75% 45%, #f5c76a, transparent),
+        radial-gradient(2px 2px at 90% 10%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 85% 75%, #ffd6ea, transparent),
+        radial-gradient(1.5px 1.5px at 20% 90%, #fff, transparent);
+    opacity: 0.8;
+    animation: titilar 4s ease-in-out infinite alternate;
+}
+
+.estrellas-dos {
+    background-image:
+        radial-gradient(1.5px 1.5px at 5% 55%, #fff, transparent),
+        radial-gradient(2px 2px at 42% 40%, #f5c76a, transparent),
+        radial-gradient(1.5px 1.5px at 65% 88%, #fff, transparent),
+        radial-gradient(2px 2px at 95% 50%, #ffd6ea, transparent),
+        radial-gradient(1.5px 1.5px at 48% 95%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 35% 8%, #ffd6ea, transparent);
+    animation-delay: 2s;
+}
+
+/* Luna creciente hecha con una sombra. */
+.luna {
+    position: fixed;
+    top: 7%;
+    right: 7%;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    box-shadow: inset -16px 8px 0 0 #ffe7b3;
+    filter: drop-shadow(0 0 14px rgba(255, 231, 179, 0.6));
+    rotate: -20deg;
+    pointer-events: none;
+}
+
+/* Estrella fugaz que cruza el cielo de vez en cuando. */
+.fugaz {
+    position: fixed;
+    top: 12%;
+    left: -10%;
+    width: 140px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, #fff);
+    rotate: 18deg;
+    opacity: 0;
+    pointer-events: none;
+    animation: fugaz 9s ease-in 2s infinite;
+}
+
+/* Nubecitas que pasan flotando. */
+.nubecita {
+    position: fixed;
+    width: 90px;
+    height: 28px;
+    border-radius: 30px;
+    background: rgba(255, 214, 234, 0.12);
+    pointer-events: none;
+    animation: pasar 60s linear infinite;
+}
+
+.nubecita::before,
+.nubecita::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: inherit;
+}
+
+.nubecita::before { width: 40px; height: 40px; top: -20px; left: 14px; }
+.nubecita::after { width: 30px; height: 30px; top: -13px; left: 44px; }
+
+.n1 { top: 18%; left: -120px; }
+.n2 { top: 62%; left: -120px; scale: 1.4; animation-duration: 80s; animation-delay: -30s; }
+.n3 { top: 85%; left: -120px; scale: 0.8; animation-duration: 50s; animation-delay: -15s; }
+
+.contenedor {
+    width: 100%;
+    max-width: 1180px;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    align-items: center;
+    gap: 56px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- Personaje ---------- */
+.escena {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 0;
+}
+
+.halo {
+    position: absolute;
+    width: 460px;
+    height: 460px;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 143, 196, 0.55), transparent 65%);
+    filter: blur(10px);
+}
+
+.orbita {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    top: 45%;
+    left: 50%;
+    translate: -50% -50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(255, 214, 234, 0.35);
+    animation: girar 40s linear infinite;
+}
+
+/* Globito de diálogo de Nubi. */
+.bocadillo {
+    position: absolute;
+    top: 6%;
+    left: 8%;
+    z-index: 3;
+    padding: 10px 18px;
+    border-radius: 20px 20px 20px 4px;
+    background: #fff;
+    color: var(--rosa);
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(20, 0, 40, 0.3);
+    rotate: -6deg;
+    animation: rebotar 3s ease-in-out infinite;
+}
+
+.personaje {
+    width: min(420px, 82vw);
+    position: relative;
+    filter: drop-shadow(0 30px 30px rgba(20, 0, 40, 0.45));
+    animation: flotar 4s ease-in-out infinite;
+}
+
+.sombra {
+    width: 200px;
+    height: 22px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(20, 0, 40, 0.45), transparent 70%);
+    animation: sombra 4s ease-in-out infinite;
+}
+
+.chispa,
+.corazoncito {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    animation: brillar 3s ease-in-out infinite;
+}
+
+.chispa {
+    color: var(--dorado);
+    text-shadow: 0 0 12px rgba(245, 199, 106, 0.8);
+}
+
+.c1 { top: 22%; left: 12%; font-size: 30px; }
+.c2 { top: 14%; right: 10%; font-size: 24px; animation-delay: 0.8s; }
+.c3 { bottom: 26%; right: 6%; font-size: 20px; animation-delay: 1.6s; }
+.c4 { bottom: 34%; left: 6%; font-size: 22px; animation-delay: 2.2s; }
+
+.corazoncito {
+    color: var(--rosa);
+    text-shadow: 0 0 12px rgba(255, 79, 160, 0.7);
+    animation-name: subir;
+    animation-duration: 5s;
+}
+
+.k1 { top: 38%; left: 4%; font-size: 22px; }
+.k2 { top: 4%; right: 26%; font-size: 16px; animation-delay: 1.5s; }
+.k3 { bottom: 18%; left: 22%; font-size: 14px; animation-delay: 3s; }
+
+.antena {
+    transform-origin: 100px 37px;
+    transition: transform 0.5s, filter 0.5s;
+}
+
+.flor {
+    transform-origin: 130px 84px;
+    animation: girar-flor 6s ease-in-out infinite;
+}
+
+.brazo {
+    transform-origin: 152px 155px;
+}
+
+.escena figcaption {
+    margin-top: 14px;
+    padding: 8px 18px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 214, 234, 0.3);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--rosa-suave);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Nubi saluda cuando aparece el mensaje (sin JavaScript extra). */
+.contenedor:has(.resultado:not(:empty)) .brazo {
+    animation: saludar 0.6s ease-in-out 3;
+}
+
+.contenedor:has(.resultado:not(:empty)) .antena {
+    transform: scale(1.3) rotate(20deg);
+    filter: drop-shadow(0 0 8px var(--dorado));
+}
+
+/* ---------- Tarjeta ---------- */
+.tarjeta {
+    position: relative;
+    padding: 60px 54px 50px;
+    border-radius: 36px 36px 36px 10px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow:
+        0 30px 80px rgba(20, 0, 40, 0.45),
+        0 0 0 8px rgba(255, 255, 255, 0.08);
+    animation: aparecer 0.9s ease both;
+}
+
+/* Cintas washi tipo scrapbook. */
+.cinta {
+    position: absolute;
+    top: -14px;
+    width: 120px;
+    height: 30px;
+    border-radius: 3px;
+    opacity: 0.92;
+    box-shadow: 0 3px 8px rgba(20, 0, 40, 0.15);
+}
+
+.cinta-izq {
+    left: 36px;
+    rotate: -6deg;
+    background: repeating-linear-gradient(45deg, #ffc4df 0 8px, #ffe4f0 8px 16px);
+}
+
+.cinta-der {
+    right: 40px;
+    rotate: 5deg;
+    background: repeating-linear-gradient(-45deg, #d9c2ff 0 8px, #efe5ff 8px 16px);
+}
+
+.esquina {
+    position: absolute;
+    color: var(--dorado);
+    font-size: 26px;
+}
+
+.esquina-sup { top: 34px; right: 28px; }
+.esquina-inf { bottom: 20px; right: 28px; color: var(--lila); }
+
+.cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-right: 34px;
+}
+
+.subtitulo {
+    color: var(--rosa);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 30px;
+    background: #f3ecff;
+    color: var(--violeta);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.punto {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--rosa);
+    animation: pulso 1.6s ease-out infinite;
+}
+
+h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(46px, 7vw, 78px);
+    line-height: 1;
+    font-weight: 900;
+    color: var(--tinta);
+    letter-spacing: -1.5px;
+}
+
+h1 span {
+    display: block;
+    font-weight: 500;
+    font-style: italic;
+    font-size: 0.6em;
+    letter-spacing: 0;
+    margin-top: 10px;
+    color: var(--violeta);
+}
+
+.separador {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 22px;
+    max-width: 340px;
+}
+
+.separador span {
+    flex: 1;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--rosa-suave));
+}
+
+.separador span:last-child {
+    background: linear-gradient(90deg, var(--rosa-suave), transparent);
+}
+
+.separador i {
+    font-style: normal;
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: var(--rosa);
+}
+
+.descripcion {
+    margin: 20px 0 24px;
+    font-size: 18px;
+    line-height: 1.75;
+    max-width: 44ch;
+}
+
+/* ---------- Chips de tecnologías ---------- */
+.chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 34px;
+}
+
+.chips li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border-radius: 30px;
+    background: #fff0f8;
+    border: 1px solid var(--rosa-suave);
+    color: var(--tinta);
+    font-size: 14px;
+    font-weight: 700;
+    transition: transform 0.2s;
+}
+
+.chips li:hover {
+    transform: translateY(-3px) rotate(-2deg);
+}
+
+.chips li::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rosa);
+}
+
+.chips li:nth-child(2)::before { background: var(--lila); }
+.chips li:nth-child(3)::before { background: var(--dorado); }
+.chips li:nth-child(4)::before { background: #8ec5ff; }
+.chips li:nth-child(5)::before { background: var(--violeta); }
+.chips li:nth-child(6)::before { background: #ff9fcb; }
+
+/* ---------- Pipeline ---------- */
+.pipeline {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 34px;
+    padding: 22px 12px 18px;
+    border-radius: 22px;
+    background: #faf6ff;
+    border: 1px dashed #e4d4fb;
+    position: relative;
+}
+
+.pipeline::before {
+    content: "";
+    position: absolute;
+    top: 42px;
+    left: 14%;
+    right: 14%;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--rosa), var(--lila));
+}
+
+.pipeline li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--tinta);
+}
+
+.pipeline b {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 4px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 16px;
+    background: linear-gradient(135deg, var(--rosa), var(--violeta));
+    box-shadow: 0 0 0 5px #faf6ff, 0 6px 14px rgba(122, 69, 201, 0.3);
+    transition: transform 0.25s;
+}
+
+.pipeline li:hover b {
+    transform: scale(1.12) rotate(-8deg);
+}
+
+.pipeline small {
+    font-size: 12px;
+    font-weight: 600;
+    color: #a48aae;
+}
+
+/* ---------- Botón y resultado ---------- */
+.boton-principal {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    min-height: 64px;
+    border: none;
+    border-radius: 20px;
+    background: var(--tinta);
+    color: #fff;
+    font-family: inherit;
+    font-size: 19px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 7px 0 var(--rosa);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+/* Corazoncito antes del texto (solo visual). */
+.boton-principal::before {
+    content: "♡";
+    margin-right: 10px;
+    color: var(--rosa-suave);
+}
+
+/* Brillo que recorre el botón. */
+.boton-principal::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: skewX(-20deg);
+}
+
+.boton-principal:hover::after {
+    animation: brillo 0.9s ease;
+}
+
+.boton-principal:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 0 var(--rosa);
+}
+
+.boton-principal:active {
+    transform: translateY(5px);
+    box-shadow: 0 2px 0 var(--rosa);
+}
+
+.boton-principal:focus-visible {
+    outline: 3px solid var(--dorado);
+    outline-offset: 4px;
+}
+
+.resultado {
+    margin-top: 22px;
+    color: var(--violeta);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+.resultado:not(:empty) {
+    padding: 18px 22px;
+    border-radius: 20px 20px 20px 4px;
+    background: #fff0f8;
+    border: 2px solid var(--rosa-suave);
+    animation: aparecer 0.4s ease;
+}
+
+/* ---------- Pie ---------- */
+.pie {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--rosa-suave);
+    font-size: 14px;
+    line-height: 1.9;
+    opacity: 0.85;
+}
+
+.pie-corazones {
+    color: var(--rosa);
+    letter-spacing: 8px;
+    font-size: 16px;
+}
+
+.pie-nombre {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.corazon {
+    color: var(--rosa);
+    display: inline-block;
+    animation: latido 1.5s infinite;
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-16px); }
+}
+
+@keyframes rebotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes sombra {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(0.8); opacity: 0.6; }
+}
+
+@keyframes saludar {
+    0%, 100% { transform: rotate(0); }
+    50% { transform: rotate(-35deg); }
+}
+
+@keyframes girar {
+    to { rotate: 360deg; }
+}
+
+@keyframes girar-flor {
+    0%, 100% { transform: rotate(0); }
+    50% { transform: rotate(25deg); }
+}
+
+@keyframes brillar {
+    0%, 100% { opacity: 0.4; transform: scale(0.85) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.15) rotate(20deg); }
+}
+
+@keyframes subir {
+    0% { opacity: 0; transform: translateY(10px); }
+    30%, 70% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-40px); }
+}
+
+@keyframes pulso {
+    0% { box-shadow: 0 0 0 0 rgba(255, 79, 160, 0.6); }
+    100% { box-shadow: 0 0 0 10px rgba(255, 79, 160, 0); }
+}
+
+@keyframes brillo {
+    to { left: 130%; }
+}
+
+@keyframes fugaz {
+    0% { opacity: 0; transform: translateX(0); }
+    5% { opacity: 1; }
+    15% { opacity: 0; transform: translateX(70vw); }
+    100% { opacity: 0; transform: translateX(70vw); }
+}
+
+@keyframes pasar {
+    to { transform: translateX(calc(100vw + 240px)); }
+}
+
+@keyframes titilar {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes latido {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* ---------- Celulares y tablets ---------- */
+@media (max-width: 900px) {
+    .contenedor {
+        grid-template-columns: 1fr;
+        gap: 34px;
+    }
+
+    .personaje {
+        width: min(280px, 70vw);
+    }
+
+    .halo,
+    .orbita {
+        width: 320px;
+        height: 320px;
+    }
+
+    .bocadillo {
+        left: 10%;
+        font-size: 17px;
+    }
+
+    .tarjeta {
+        padding: 48px 28px 36px;
+    }
+
+    .descripcion {
+        font-size: 16px;
+    }
+
+    .luna {
+        width: 50px;
+        height: 50px;
+        box-shadow: inset -11px 6px 0 0 #ffe7b3;
+    }
+}
+
+@media (max-width: 480px) {
+    .pipeline {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 20px;
+    }
+
+    .pipeline::before {
+        display: none;
+    }
+
+    .halo,
+    .orbita {
+        width: 260px;
+        height: 260px;
+    }
+
+    .cinta {
+        width: 80px;
+        height: 24px;
+    }
+}
+
+/* Aquí reduzco las animaciones si el dispositivo lo solicita. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ---------- Credencial en la esquina superior ---------- */
+.credencial {
+    position: absolute;
+    top: 22px;
+    left: 24px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 20px 12px 12px;
+    border-radius: 22px 22px 22px 6px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 214, 234, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 12px 30px rgba(20, 0, 40, 0.3);
+    animation: aparecer 0.8s ease both;
+}
+
+/* Cintita washi arriba de la credencial */
+.credencial::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 60px;
+    height: 18px;
+    translate: -50% 0;
+    rotate: -4deg;
+    border-radius: 3px;
+    background: repeating-linear-gradient(45deg, #ffc4df 0 6px, #ffe4f0 6px 12px);
+    opacity: 0.9;
+}
+
+.credencial-icono {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #ff8fc4, var(--lila));
+    color: #fff;
+    font-size: 24px;
+    box-shadow: 0 6px 14px rgba(255, 79, 160, 0.35);
+    rotate: -6deg;
+}
+
+.credencial-proyecto {
+    color: var(--dorado);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.credencial-nombre {
+    color: #fff;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.credencial-matricula {
+    color: var(--rosa-suave);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* En celulares dejo espacio arriba para que no tape el contenido */
+@media (max-width: 900px) {
+    body {
+        padding-top: 120px;
+    }
+
+    .credencial {
+        top: 18px;
+        left: 50%;
+        translate: -50% 0;
+        width: max-content;
+        max-width: calc(100% - 32px);
+    }
+}
+
+@media (max-width: 480px) {
+    .credencial-nombre {
+        font-size: 15px;
+    }
+
+    .credencial-icono {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+}
